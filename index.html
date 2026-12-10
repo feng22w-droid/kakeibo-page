@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>家計簿</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>家計簿</h1>
+  </header>
+
+  <main>
+    <section class="panel panel-entry">
+      <h2>家計を登録する</h2>
+      <form>
+        <p>
+          <label for="date">日付</label>
+          <input type="date" id="date" name="date" required>
+        </p>
+        <p>
+          <label for="item">品目</label>
+          <input type="text" id="item" name="item" required>
+        </p>
+        <fieldset>
+          <legend>種別</legend>
+          <label>
+            <input type="radio" name="type" value="支出" checked required>
+            支出
+          </label>
+          <label>
+            <input type="radio" name="type" value="収支">
+            収支
+          </label>
+        </fieldset>
+        <p>
+          <label for="amount">金額</label>
+          <span class="amount-row">
+            <input type="number" id="amount" name="amount" min="0" step="1" required>
+            <span class="unit">円</span>
+          </span>
+        </p>
+        <p class="actions">
+          <button type="submit">追加</button>
+        </p>
+      </form>
+    </section>
+
+    <div class="board">
+    <section class="panel panel-total">
+      <h2>合計金額</h2>
+      <p class="total-value"><output>0</output>円</p>
+    </section>
+
+    <section class="panel panel-list">
+      <h2>登録一覧</h2>
+      <table>
+        <caption>登録した家計データ</caption>
+        <thead>
+          <tr>
+            <th scope="col">日付</th>
+            <th scope="col">品目</th>
+            <th scope="col">種別</th>
+            <th scope="col">金額</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td colspan="4">登録されたデータはありません</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+    </div>
+  </main>
+  <script src="index.js"></script>
+</body>
+</html>
